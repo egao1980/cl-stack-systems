@@ -198,7 +198,7 @@ Unmodified upstream at the pinned SHA. Checked by `tests/installable` (`cd tests
 | lambda-fiddle | git codeberg.org/shinmera/lambda-fiddle `064189b` (zlib) | legit |
 | cocoas | git codeberg.org/shinmera/cocoas `d35ee43` (zlib) | machine-state (darwin) |
 | com-on | git codeberg.org/shinmera/com-on `0a91675` (zlib) | machine-state (windows) |
-| trivial-main-thread | git codeberg.org/shinmera/trivial-main-thread `f237084` (zlib) | cocoas |
+| trivial-main-thread | git codeberg.org/shinmera/trivial-main-thread `f237084` → OCI `2.0.1` (zlib) | cocoas, ui-protocol (egao1980/ui-protocol) |
 | optima | github m2ym/optima `373b245` (LLGPL) | check-it |
 | documentation-utils-extensions | github sirherrbatka/documentation-utils-extensions `517a642` (MIT) | cl-progress-bar |
 | trivial-clock | github ak-coram/cl-trivial-clock `9cc9469` → OCI `0.1.0` (asd has no `:version`; MIT) | frugal-uuid |
