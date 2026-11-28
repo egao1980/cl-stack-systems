@@ -116,6 +116,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | fast-http | github fukamachi/fast-http `03d440d` → OCI `0.3.0` | dexador |
 | fast-io | github rpav/fast-io `a4c5ad6` → OCI `1.0` | dexador |
 | trivial-mimes | git codeberg.org/shinmera/trivial-mimes `8b1ea12` → OCI `1.1.0` (GitHub archived) | dexador |
+| trivial-benchmark | git codeberg.org/shinmera/trivial-benchmark `88aa901` → OCI `3.0.0` (GitHub archived) | cl-protobufs/tests (egao1980/cl-protobufs) |
 | xsubseq | github fukamachi/xsubseq `5ce430b` → OCI `0.1` | fast-http, smart-buffer |
 | smart-buffer | github fukamachi/smart-buffer `619759d` → OCI `0.1` | fast-http |
 | static-vectors | github sionescu/static-vectors `v1.9.3` → OCI `1.9.3` | fast-io (`#+fast-io-sv`, SBCL) |
