@@ -43,7 +43,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | bordeaux-threads | github sionescu/bordeaux-threads `v0.9.4` → OCI `0.9.4` (bt2 API) | concurrency default (#95); global-vars + trivial-garbage |
 | cffi | github cffi/cffi `v0.24.1` → OCI `0.24.1` (asd has no `:version`; publish forces pin) | event-backend-*, cl-stack-brotli/zstd, http-backend-winhttp |
 | cffi-grovel | github cffi/cffi `v0.24.1` → OCI `0.24.1` | cl-stack-icu / Woo grovel; same pin as `cffi` |
-| chipz | github sharplispers/chipz | http-protocol |
+| chipz | github egao1980/chipz (fork: streaming decode, short final code; tests + CI in the fork) | http-protocol |
 | cl-cookie | github fukamachi/cl-cookie `355f9c1` | http-protocol |
 | chunga | github edicl/chunga `v1.1.9` → OCI `1.1.9` | hunchentoot |
 | cl-fad | github edicl/cl-fad `3f4d32d` → OCI `0.7.6` | hunchentoot |
