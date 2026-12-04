@@ -46,6 +46,15 @@
 (asdf:load-system "cl-repository-packager")
 (asdf:load-system "cl-oci-client")
 
+;;; Choose and load the HTTP backend now, before a clone joins the source
+;;; registry. The client picks it lazily at the first push; by then the
+;;; cffi/cffi clone shadows the cffi that cl+ssl was built against, ASDF
+;;; rebuilds cl+ssl over the loaded CL+SSL package, and every push fails
+;;; with COMPILE-FILE-ERROR (cffi publish, cl-stack-systems#96).
+(let ((ensure (find-symbol "ENSURE-HTTP-BACKEND" "CL-OCI-CLIENT/HTTP")))
+  (when (and ensure (fboundp ensure))
+    (funcall ensure)))
+
 (defun env (name &optional default)
   (or (uiop:getenv name) default))
 
