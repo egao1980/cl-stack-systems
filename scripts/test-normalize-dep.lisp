@@ -24,6 +24,23 @@
                          :sb-bsd-sockets))
        nil)
 
+(check "woo not-flag keeps cl+ssl (#100)"
+       (normalize-dep* (quote (:feature (:not :woo-no-ssl) "cl+ssl"))) "cl+ssl")
+(check "positive flag dropped" (normalize-dep* (quote (:feature :woo-no-ssl "cl+ssl"))) nil)
+(check "sbcl feature kept" (normalize-dep* (quote (:feature :sbcl "sb-x"))) "sb-x")
+(check "not-sbcl kept for other impls" (normalize-dep* (quote (:feature (:not :sbcl) "x"))) "x")
+(check "arch kept" (normalize-dep* (quote (:feature :x86-64 "x"))) "x")
+(check "and with opt-in flag dropped"
+       (normalize-dep* (quote (:feature (:and :unix :foo-opt-in) "x"))) nil)
+(check "or with opt-in flag kept"
+       (normalize-dep* (quote (:feature (:or :windows :foo-opt-in) "x"))) "x")
+(check "not-or of flags kept"
+       (normalize-dep* (quote (:feature (:not (:or :a-flag :b-flag)) "x"))) "x")
+(check "values" (mapcar (function feature-default-value)
+                        (quote (:linux :foo (:not :foo) (:and (:not :foo) (:not :bar))
+                                (:or :foo :bar) (:not :windows))))
+       (quote (:unknown :false :true :true :false :unknown)))
+
 (let* ((dexador-deps
         '("fast-http" "quri" "fast-io" "babel" "trivial-gray-streams" "trivial-garbage"
           "chunga" "cl-ppcre" "cl-cookie" "trivial-mimes" "chipz" "cl-base64" "usocket"
