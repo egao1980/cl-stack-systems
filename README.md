@@ -45,6 +45,18 @@ the .asd has no `:version`), `provides` (one system per line), `root` (clone-rel
 directory to pack instead of the .asd's own, e.g. `.` for `slynk`, whose
 `slynk/slynk.asd` loads `../contrib/`).
 
+### Imports that share a checkout
+
+Several imports can pin one repository (`cffi` and `cffi-grovel` both pin
+`cffi/cffi`). The packager pushes the version tag into the repository of every
+name an image provides, so two imports that provide each other's names
+overwrite each other's tags (#96: `cffi:0.24.1` held the cffi-grovel image).
+`scripts/shared-checkout.lisp` keeps them apart: no import provides a sibling's
+name, the import named after the repository (`cffi`) provides the checkout's
+other systems (`cffi-toolchain`, …), and every other import provides only its
+own system. `sbcl --script scripts/test-shared-checkout.lisp` checks the rule
+against `imports/`.
+
 ### When to use this vs a fork / native repo
 
 | Situation | Action |

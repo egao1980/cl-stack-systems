@@ -1,0 +1,69 @@
+;;;; sbcl --script scripts/test-shared-checkout.lisp
+;;;; Runs against this repository's imports/ (cl-stack-systems#96).
+(require :asdf)
+(load (merge-pathnames "shared-checkout.lisp" *load-pathname*))
+
+(defun check (label got expected)
+  (unless (equal got expected)
+    (error "~a: got ~s expected ~s" label got expected))
+  (format t "ok ~a~%" label))
+
+(defparameter *imports*
+  (merge-pathnames "../imports/" (uiop:pathname-directory-pathname *load-pathname*)))
+
+(defun qlfile (name)
+  (merge-pathnames (format nil "~a/qlfile" name) *imports*))
+
+(defun provides-for (name discovered)
+  (multiple-value-bind (siblings home-p) (shared-checkout-siblings (qlfile name))
+    (filter-shared-provides discovered :self (list name) :siblings siblings :home-p home-p)))
+
+(defparameter *cffi-checkout*
+  '("cffi-examples" "cffi-grovel" "cffi-libffi" "cffi-tests" "cffi-toolchain"
+    "cffi-uffi-compat" "cffi" "cffi/c2ffi" "cffi/c2ffi-generator"))
+
+(check "key" (shared-checkout-key (qlfile "cffi")) "github cffi/cffi")
+(check "home name" (shared-checkout-home-name "git https://example.org/x/Foo") "Foo")
+(multiple-value-bind (siblings home-p) (shared-checkout-siblings (qlfile "cffi"))
+  (check "cffi siblings" siblings '("cffi-grovel"))
+  (check "cffi is home" home-p t))
+(multiple-value-bind (siblings home-p) (shared-checkout-siblings (qlfile "cffi-grovel"))
+  (check "cffi-grovel siblings" siblings '("cffi"))
+  (check "cffi-grovel not home" home-p nil))
+(check "alexandria alone" (nth-value 0 (shared-checkout-siblings (qlfile "alexandria"))) nil)
+
+(check "cffi keeps the checkout but not cffi-grovel"
+       (provides-for "cffi" *cffi-checkout*)
+       '("cffi-examples" "cffi-libffi" "cffi-tests" "cffi-toolchain"
+         "cffi-uffi-compat" "cffi" "cffi/c2ffi" "cffi/c2ffi-generator"))
+(check "cffi-grovel provides only itself"
+       (provides-for "cffi-grovel" *cffi-checkout*)
+       '("cffi-grovel"))
+(check "non-shared unchanged"
+       (provides-for "alexandria" '("alexandria" "alexandria/tests"))
+       '("alexandria" "alexandria/tests"))
+
+;;; Every import that shares a checkout: no two imports provide one name.
+(let ((groups (make-hash-table :test #'equal)))
+  (dolist (dir (uiop:subdirectories *imports*))
+    (let ((name (import-directory-name dir)))
+      (when (probe-file (qlfile name))
+        (push name (gethash (shared-checkout-key (qlfile name)) groups)))))
+  (maphash (lambda (key names)
+             (when (rest names)
+               ;; Pretend the checkout holds every import's system plus an orphan.
+               (let* ((discovered (cons "orphan-system" (mapcar #'string-downcase names)))
+                      (homes (remove-if-not
+                              (lambda (n) (nth-value 1 (shared-checkout-siblings (qlfile n))))
+                              names))
+                      (owners (make-hash-table :test #'equal)))
+                 (check (format nil "~a has one home" key) (length homes) 1)
+                 (dolist (n names)
+                   (dolist (p (provides-for n discovered))
+                     (when (gethash p owners)
+                       (error "~a: ~a provided by ~a and ~a" key p (gethash p owners) n))
+                     (setf (gethash p owners) n)))
+                 (check (format nil "~a: each import owns its name" key)
+                        (every (lambda (n) (equal (gethash (string-downcase n) owners) n)) names)
+                        t))))
+           groups))

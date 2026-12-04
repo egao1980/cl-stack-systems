@@ -56,6 +56,7 @@
 ;;; (:feature …) against the *publish host* *features* — Linux CI would drop
 ;;; (:feature :windows "winhttp") from dexador (and keep Linux-only cl+ssl).
 (load (merge-pathnames "normalize-dep.lisp" (or *load-pathname* *compile-file-pathname*)))
+(load (merge-pathnames "shared-checkout.lisp" (or *load-pathname* *compile-file-pathname*)))
 
 (setf (fdefinition 'cl-repository-packager/asdf-plugin:normalize-dep)
       #'normalize-dep*)
@@ -412,10 +413,18 @@
             when (and (plusp (length s)) (char/= (char s 0) #\#))
               collect (string-downcase s)))))
 
+(defvar *shared-checkout* nil
+  "Plist (:self NAMES :siblings NAMES :home-p BOOL) when this import shares its
+   checkout with sibling imports (shared-checkout.lisp), else NIL.")
+
+(defun shared-checkout-provides (provides)
+  "PROVIDES lowercased and restricted by the shared-checkout rule."
+  (apply #'filter-shared-provides provides *shared-checkout*))
+
 (defun restrict-import-provides (provides)
   (if *oci-provides*
       (copy-list *oci-provides*)
-      (mapcar (lambda (s) (string-downcase (string s))) provides)))
+      (shared-checkout-provides provides)))
 
 (defun ensure-oci-safe-spec (spec)
   "Use import-dir / sanitized name for OCI; drop '+' from provide aliases."
@@ -426,13 +435,17 @@
     (setf (cl-repository-packager/build-matrix:package-spec-name spec) safe)
     ;; Alias pushes also hit GHCR paths — never leave '+' in provide names.
     ;; When imports/<name>/provides is set, do not re-add discovered extras.
+    ;; The packager pushes in full to the repo of the FIRST provide and mounts
+    ;; the rest: keep SAFE first (:from-end), or cffi-grovel's primary becomes
+    ;; cffi-examples (cl-stack-systems#96).
     (setf (cl-repository-packager/build-matrix:package-spec-provides spec)
           (remove-duplicates
            (mapcar #'oci-safe-name
                    (if *oci-provides*
                        (append (list safe) provides)
-                       (append (list orig safe) provides)))
-           :test #'string=))
+                       (append (list safe orig) provides)))
+           :test #'string=
+           :from-end t))
     spec))
 
 (defun pin-as-oci-version (ref)
@@ -581,9 +594,10 @@ Consumers may QL-fallback until those imports land.~%"
 
 (defun rewrite-same-tarball-depends (spec source-dir resolved)
   "Replace umbrella → secondary depends-on with flattened external deps."
-  (let* ((provides (or (cl-repository-packager/build-matrix:package-spec-provides spec)
-                       (discover-provided-systems* source-dir)
-                       (list resolved)))
+  (let* ((provides (shared-checkout-provides
+                    (or (cl-repository-packager/build-matrix:package-spec-provides spec)
+                        (discover-provided-systems* source-dir)
+                        (list resolved))))
          (external (flatten-external-depends-on resolved provides)))
     (when (or external
               (find-if (lambda (dep)
@@ -685,7 +699,16 @@ Consumers may QL-fallback until those imports land.~%"
                      (name (first (last (pathname-directory dir)))))
                 (when (stringp name) name))))
          (*oci-provides* (sibling-provides-file qlfile))
-         (*pack-root* (sibling-root-file qlfile)))
+         (*pack-root* (sibling-root-file qlfile))
+         (*shared-checkout*
+          (multiple-value-bind (siblings home-p) (shared-checkout-siblings qlfile)
+            (when siblings
+              (list :self (remove nil (list *oci-package-name* system-name))
+                    :siblings siblings
+                    :home-p home-p)))))
+    (when *shared-checkout*
+      (format t "~&; oci: shared checkout with ~{~a~^, ~}~:[~; (home import)~]~%"
+              (getf *shared-checkout* :siblings) (getf *shared-checkout* :home-p)))
     (when publish-ql-deps
       (ql:quickload :cl-repository-ql-exporter :silent t))
     (multiple-value-bind (reg registry-url)
