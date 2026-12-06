@@ -111,7 +111,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | mgl-pax-bootstrap | github melisgl/mgl-pax `d91517c` → OCI **0.5** (`system` + `provides`; pack **bootstrap asd + src/bootstrap/ only**) | autoload + named-readtables + dref. Do not extra-with this package in consumer CI. |
 | mgl-pax | github melisgl/mgl-pax `d91517c` → OCI **0.5** (`provides` = `mgl-pax` only) | http2/core docs macros (`define-package` / `defsection`). Base system only — do not depend on `mgl-pax/document`. |
 | dref | github melisgl/dref `8c85a95` → OCI **0.5.0** (`provides` = `dref` only; not `dref/full`) | mgl-pax |
-| dexador | github fukamachi/dexador `f068b40` (asd **0.9.16**, no git tag) | http-backend-dexador; cl-repository-client HTTP |
+| dexador | github egao1980/dexador `effad1a` (fork of fukamachi `f068b40`; asd **0.9.16.2**) | http-backend-dexador; cl-repository-client HTTP |
 | winhttp | github fjames86/winhttp `8611ba5` (asd has no `:version`; force **0.1.0**) | dexador `(:feature :windows "winhttp")` |
 | fast-http | github fukamachi/fast-http `03d440d` → OCI `0.3.0` | dexador |
 | fast-io | github rpav/fast-io `a4c5ad6` → OCI `1.0` | dexador |
