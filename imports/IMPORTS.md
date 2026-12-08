@@ -49,7 +49,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | cl-fad | github edicl/cl-fad `3f4d32d` → OCI `0.7.6` | hunchentoot |
 | clack | github fukamachi/clack `9435762` → OCI `2.1.0` | http-server-protocol app layer |
 | clack-handler-hunchentoot | github fukamachi/clack `9435762` → OCI `0.5.0` | default server backend |
-| clack-handler-woo | github fukamachi/woo `2ef0d22` | Woo Clack handler (Unix) |
+| clack-handler-woo | github egao1980/woo `25cad2d` (fork of fukamachi `51b8cb2`) | Woo Clack handler (Unix) |
 | clack-socket | github fukamachi/clack `9435762` → OCI `0.2.0` | clack-handler-hunchentoot |
 | hunchentoot | github edicl/hunchentoot `v1.3.1` → OCI `1.3.1` | http-server default (Windows+) |
 | ironclad | github sharplispers/ironclad `v0.61` → OCI `0.61` | lack-util |
@@ -63,7 +63,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | rfc2388 | github jdz/rfc2388 `591bcf7` → OCI `1.5` | hunchentoot multipart |
 | trivial-backtrace | github gwkkwg/trivial-backtrace `7f90b4a` → OCI `1.1.0` | hunchentoot |
 | usocket | github usocket/usocket `v0.8.9` → OCI `0.8.9` (no `iolib` / `sb-bsd-sockets` in OCI depends-on) | hunchentoot, clack |
-| woo | github fukamachi/woo `2ef0d22` → OCI `0.12.0` | http-server Unix backend |
+| woo | github egao1980/woo `25cad2d` (fork of fukamachi `51b8cb2`; asd **0.12.1**: O_NONBLOCK fix) | http-server Unix backend |
 | closer-mop | git codeberg.org/pcostanza/closer-mop `f17d7fb` → OCI `1.0.0` | jzon / com.inuoe.jzon (GitHub upstream gone) |
 | com.inuoe.jzon | github Zulu-Inuoe/jzon `v1.1.4` / `99b19fb` → OCI `1.1.4` | [`json-protocol`](https://github.com/egao1980/json-protocol) default backend |
 | documentation-utils | git codeberg.org/shinmera/documentation-utils `cd5b506` → OCI `1.2.0` | float-features |
@@ -113,7 +113,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | dref | github melisgl/dref `8c85a95` → OCI **0.5.0** (`provides` = `dref` only; not `dref/full`) | mgl-pax |
 | dexador | github egao1980/dexador `030aca6` (fork of fukamachi `f068b40`; asd **0.9.16.3**) | http-backend-dexador; cl-repository-client HTTP |
 | winhttp | github fjames86/winhttp `8611ba5` (asd has no `:version`; force **0.1.0**) | dexador `(:feature :windows "winhttp")` |
-| fast-http | github fukamachi/fast-http `03d440d` → OCI `0.3.0` | dexador |
+| fast-http | github fukamachi/fast-http `e97c4bb` → OCI `0.3.1` (pipelining after a chunked body) | dexador |
 | fast-io | github rpav/fast-io `a4c5ad6` → OCI `1.0` | dexador |
 | trivial-mimes | git codeberg.org/shinmera/trivial-mimes `8b1ea12` → OCI `1.1.0` (GitHub archived) | dexador |
 | trivial-benchmark | git codeberg.org/shinmera/trivial-benchmark `88aa901` → OCI `3.0.0` (GitHub archived) | cl-protobufs/tests (egao1980/cl-protobufs) |
