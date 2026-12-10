@@ -1,7 +1,8 @@
-# Explicit: discovery READs each .asd, and cffi-libffi.asd names
-# cffi-grovel:grovel-file, which does not read unless cffi-grovel is loaded
-# (0.24.1.86 went out without cffi-libffi). Never list cffi-grovel here: its
-# own import publishes it (scripts/shared-checkout.lisp).
+# Explicit: discovery READs each .asd, and cffi-libffi.asd stops reading in
+# the packager image: its prelude loads cffi-grovel at the new version into an
+# image that already runs an older cffi (cl-repository#404). 0.24.1.86 went
+# out without cffi-libffi. Never list cffi-grovel here: its own import
+# publishes it (scripts/shared-checkout.lisp).
 cffi
 cffi-examples
 cffi-libffi
