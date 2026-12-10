@@ -1,0 +1,11 @@
+# Explicit: discovery READs each .asd, and cffi-libffi.asd names
+# cffi-grovel:grovel-file, which does not read unless cffi-grovel is loaded
+# (0.24.1.86 went out without cffi-libffi). Never list cffi-grovel here: its
+# own import publishes it (scripts/shared-checkout.lisp).
+cffi
+cffi-examples
+cffi-libffi
+cffi-toolchain
+cffi-uffi-compat
+cffi/c2ffi
+cffi/c2ffi-generator

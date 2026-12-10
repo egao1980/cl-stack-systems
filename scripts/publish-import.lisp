@@ -110,7 +110,11 @@
                               (pushnew name names :test #'string=)))
                            ((asd-prelude-form-p form)
                             (eval form)))))))
-        (error () nil)))
+        (error (e)
+          ;; the rest of this .asd is not read: its later systems are not
+          ;; provided. Say so (cffi-libffi went missing silently).
+          (format *error-output* "~&WARNING: provides: stopped reading ~a: ~a~%"
+                  (file-namestring asd-path) e))))
     (nreverse names)))
 
 (setf (fdefinition 'cl-repository-packager/asdf-plugin:discover-provided-systems)
