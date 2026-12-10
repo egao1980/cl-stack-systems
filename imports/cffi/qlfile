@@ -1,1 +1,6 @@
-github egao1980/cffi 51c6e5007f046a6f810f3a75f4fb971c98a8f8f7
+# egao1980/cffi ccl-darwin-c-names 2a81abf = cffi/cffi master 15267dc (v0.24.1-86)
+# + CCL/Darwin C-name fix, the same commit as cffi/cffi#444. Version 0.24.1.86.
+# When cffi/cffi#444 merges: pin cffi/cffi at that commit here (both imports),
+# publish, bump cl-stack pins, then archive egao1980/cffi. Keep branch
+# ccl-darwin-c-names until then (head of #444). Tracking: see cl-stack-systems issues.
+github egao1980/cffi 2a81abf20cab4923f0340b90b2829afc52a3730f

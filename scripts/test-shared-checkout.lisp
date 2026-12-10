@@ -22,7 +22,12 @@
   '("cffi-examples" "cffi-grovel" "cffi-libffi" "cffi-tests" "cffi-toolchain"
     "cffi-uffi-compat" "cffi" "cffi/c2ffi" "cffi/c2ffi-generator"))
 
-(check "key" (shared-checkout-key (qlfile "cffi")) "github cffi/cffi")
+;; cffi/cffi or the egao1980/cffi fork: the key is the repo, whoever owns it
+(check "key" (shared-checkout-key (qlfile "cffi-grovel")) (shared-checkout-key (qlfile "cffi")))
+(check "key names a cffi repo"
+       (let ((key (shared-checkout-key (qlfile "cffi"))))
+         (and (member key '("github cffi/cffi" "github egao1980/cffi") :test #'string=) t))
+       t)
 (check "home name" (shared-checkout-home-name "git https://example.org/x/Foo") "Foo")
 (multiple-value-bind (siblings home-p) (shared-checkout-siblings (qlfile "cffi"))
   (check "cffi siblings" siblings '("cffi-grovel"))
