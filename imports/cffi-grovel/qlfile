@@ -1,6 +1,8 @@
-# egao1980/cffi ccl-darwin-c-names 2a81abf = cffi/cffi master 15267dc (v0.24.1-86)
-# + CCL/Darwin C-name fix, the same commit as cffi/cffi#444. Version 0.24.1.86.1 (.1: cffi-libffi provided).
-# When cffi/cffi#444 merges: pin cffi/cffi at that commit here (both imports),
-# publish, bump cl-stack pins, then archive egao1980/cffi. Keep branch
-# ccl-darwin-c-names until then (head of #444). Tracking: see cl-stack-systems issues.
-github egao1980/cffi 2a81abf20cab4923f0340b90b2829afc52a3730f
+# egao1980/cffi 301b257 (branch stack/master-ccl-darwin-abcl-vector-2026-12-10)
+# = cffi/cffi master 15267dc (v0.24.1-86) + two fixes offered upstream:
+#   CCL/Darwin C names (cffi/cffi#444) and ABCL vector data (cffi/cffi#445).
+# Version 0.24.1.86.2. When both are merged upstream: pin cffi/cffi at a commit
+# with both here (both imports), publish, bump cl-stack pins, then archive
+# egao1980/cffi. Keep branches ccl-darwin-c-names and abcl-vector-data until
+# then (PR heads). Tracking: cl-stack-systems#129.
+github egao1980/cffi 301b2575c55f931484f42f778fefb12b07420e22
