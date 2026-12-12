@@ -1,1 +1,4 @@
-github compufox/with-user-abort a3db02eff122aa12c6e9c46eee5633fcb1022667
+# egao1980/with-user-abort ed52e2b (branch abcl) = compufox/with-user-abort
+# a3db02e + ABCL support (USER-ABORT needs a superclass there; cl-stack-micro
+# on ABCL loads clingon). Version 0.1.1. Upstream has no ABCL clause.
+github egao1980/with-user-abort ed52e2b819f35715515f3878a56a620cffa3b723
