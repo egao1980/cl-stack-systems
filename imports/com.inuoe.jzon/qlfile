@@ -1,1 +1,5 @@
-github Zulu-Inuoe/jzon 99b19fb18ab3555c04564a51a990db06ed1d8a23
+# egao1980/jzon 3a3f206 (branch cl-stack) = Zulu-Inuoe/jzon v1.1.4 (99b19fb)
+# + surrogate pair fix (logior → +; json-protocol#37). Version 1.1.4.1.
+# Upstream fix branch: egao1980/jzon fix/surrogate-pairs (not offered yet).
+# When upstream merges it: pin Zulu-Inuoe/jzon here again, archive the fork.
+github egao1980/jzon 3a3f206c41b302c48273ffb508a23e52c1728304
