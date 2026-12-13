@@ -1,5 +1,6 @@
-# egao1980/yason 5948afa (branch cl-stack) = phmarek/yason master ea16bc5
-# + lone surrogate escapes decode, encode as \uXXXX (json-protocol#39). Version 0.8.3.1.
+# egao1980/yason f3ff075 (branch cl-stack) = phmarek/yason master ea16bc5
+# + lone surrogate escapes decode, encode as \uXXXX (json-protocol#39)
+# + ABCL strings are utf-16, as cmucl / dotcl (json-protocol#43). Version 0.8.3.2.
 # Upstream: not reported yet (draft in cl-workspace docs/upstream-drafts).
 # When upstream merges it: pin phmarek/yason here again, archive the fork.
-github egao1980/yason 5948afaa42bd76c901026502e52dcf475ffa1b84
+github egao1980/yason f3ff075b7ede6f37661e644cbd272a4d96197cc6

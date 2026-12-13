@@ -65,7 +65,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | usocket | github usocket/usocket `v0.8.9` → OCI `0.8.9` (no `iolib` / `sb-bsd-sockets` in OCI depends-on) | hunchentoot, clack |
 | woo | github egao1980/woo `25cad2d` (fork of fukamachi `51b8cb2`; asd **0.12.1**: O_NONBLOCK fix) | http-server Unix backend |
 | closer-mop | git codeberg.org/pcostanza/closer-mop `f17d7fb` → OCI `1.0.0` | jzon / com.inuoe.jzon (GitHub upstream gone) |
-| com.inuoe.jzon | github egao1980/jzon `f0b0ab8` (fork of Zulu-Inuoe `v1.1.4` / `99b19fb`; asd **1.1.4.3**: surrogate pair fix, json-protocol#37; lone surrogates, json-protocol#29) → OCI `1.1.4.3` | [`json-protocol`](https://github.com/egao1980/json-protocol) default backend |
+| com.inuoe.jzon | github egao1980/jzon `e99249a` (fork of Zulu-Inuoe `v1.1.4` / `99b19fb`; asd **1.1.4.4**: surrogate pair fix, json-protocol#37; lone surrogates, json-protocol#29; ABCL astral pairs, json-protocol#43) → OCI `1.1.4.4` | [`json-protocol`](https://github.com/egao1980/json-protocol) default backend |
 | documentation-utils | git codeberg.org/shinmera/documentation-utils `cd5b506` → OCI `1.2.0` | float-features |
 | array-utils | git codeberg.org/shinmera/array-utils `16e108a` → OCI `1.3.0` | plump |
 | plump | git codeberg.org/shinmera/plump `45fb7ff` → OCI `2.0.0` | html-protocol |
@@ -92,7 +92,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | trivial-gray-streams | github trivial-gray-streams/trivial-gray-streams | salza2, yason |
 | trivial-indent | git codeberg.org/shinmera/trivial-indent `5905ac0` → OCI `1.0.0` | documentation-utils |
 | trivial-timeout | github hraban/trivial-timeout `e70d9b4` (gwkkwg/trivial-timeout redirects there) → OCI `0.1.5` | trivial-channels (ag-ui-backend-tui) |
-| yason | github egao1980/yason `5948afa` (fork of phmarek `ea16bc5`; asd **0.8.3.1**: lone surrogates, json-protocol#39) → OCI `0.8.3.1` | json-backend-yason alternate |
+| yason | github egao1980/yason `f3ff075` (fork of phmarek `ea16bc5`; asd **0.8.3.2**: lone surrogates, json-protocol#39; ABCL utf-16, json-protocol#43) → OCI `0.8.3.2` | json-backend-yason alternate |
 | event-emitter | github fukamachi/event-emitter `d8bd3d9` → OCI `0.0.1` | websocket-driver-base |
 | fast-websocket | github fukamachi/fast-websocket `66ea866` → OCI `0.1` | websocket-driver |
 | sha1 | github massung/SHA1 `be8b1b1` → OCI `1.0` | websocket-driver-base |
