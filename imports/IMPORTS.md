@@ -65,7 +65,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | usocket | github usocket/usocket `v0.8.9` → OCI `0.8.9` (no `iolib` / `sb-bsd-sockets` in OCI depends-on) | hunchentoot, clack |
 | woo | github egao1980/woo `25cad2d` (fork of fukamachi `51b8cb2`; asd **0.12.1**: O_NONBLOCK fix) | http-server Unix backend |
 | closer-mop | git codeberg.org/pcostanza/closer-mop `f17d7fb` → OCI `1.0.0` | jzon / com.inuoe.jzon (GitHub upstream gone) |
-| com.inuoe.jzon | github egao1980/jzon `11a40d5` (fork of Zulu-Inuoe `v1.1.4` / `99b19fb`; asd **1.1.4.2**: surrogate pair fix, json-protocol#37; lone surrogates, json-protocol#29) → OCI `1.1.4.2` | [`json-protocol`](https://github.com/egao1980/json-protocol) default backend |
+| com.inuoe.jzon | github egao1980/jzon `f0b0ab8` (fork of Zulu-Inuoe `v1.1.4` / `99b19fb`; asd **1.1.4.3**: surrogate pair fix, json-protocol#37; lone surrogates, json-protocol#29) → OCI `1.1.4.3` | [`json-protocol`](https://github.com/egao1980/json-protocol) default backend |
 | documentation-utils | git codeberg.org/shinmera/documentation-utils `cd5b506` → OCI `1.2.0` | float-features |
 | array-utils | git codeberg.org/shinmera/array-utils `16e108a` → OCI `1.3.0` | plump |
 | plump | git codeberg.org/shinmera/plump `45fb7ff` → OCI `2.0.0` | html-protocol |
