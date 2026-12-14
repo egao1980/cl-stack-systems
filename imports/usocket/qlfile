@@ -1,1 +1,6 @@
-github usocket/usocket v0.9.0
+# egao1980/usocket 1b8384a (branch cl-stack, tag v0.9.0.1) = usocket/usocket v0.9.0
+# + SBCL: a refused connect with :timeout reads SO_ERROR and signals
+#   connection-refused-error at once (cl-stack-systems#81, #119). Version 0.9.0.1.
+# Upstream: usocket/usocket#148 (open); PR branch fix/connect-so-error, not posted yet.
+# When upstream merges it: pin usocket/usocket here again, archive the fork.
+github egao1980/usocket 1b8384ac8e957132829eb08ab984fa2a326935ca
