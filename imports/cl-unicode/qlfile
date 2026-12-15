@@ -1,3 +1,6 @@
-# edicl/cl-unicode#22 (IDNA mappings) landed on master after tag v0.1.6 (2019-04).
-# Pin post-#22 master so OCI ships idna-mapping for cl-idna / quri (cl-stack#164).
-github edicl/cl-unicode 07e7ff58913fb31f78f500e1be84ee2270bb6e30
+# egao1980/cl-unicode 3a30a04 (master) = edicl/cl-unicode master 07e7ff5
+# + Unicode 18.0.0 data, emoji properties (Extended_Pictographic), build without
+#   flexi-streams (cl-stack#864). Version 0.2.0.
+# Upstream: edicl/cl-unicode draft not posted yet (cl-workspace docs/upstream-drafts).
+# When upstream merges it: pin edicl/cl-unicode here again.
+github egao1980/cl-unicode 3a30a040cdb2c2f1ff0739a8a07eccdfd5113e33
