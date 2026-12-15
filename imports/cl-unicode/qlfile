@@ -1,10 +1,10 @@
-# egao1980/cl-unicode ab4410b (cl-stack) = edicl/cl-unicode master 07e7ff5
+# egao1980/cl-unicode b83ffae (cl-stack) = edicl/cl-unicode master 07e7ff5
 # + Unicode 18.0.0 data, emoji properties (Extended_Pictographic), build without
 #   flexi-streams (cl-stack#864); 0.3.0: NR2 names from DerivedName.txt,
 #   equal name tables, QUICK-CHECK, two-stage packed property tables
 #   (unicode-backend-cl-unicode#22-#25); 0.3.1: derived (from . to) ranges
 #   use their cdr (XID_Start/XID_Continue, edicl#46), DI per UCD 18.0
-#   (unicode-backend-cl-unicode#30).
+#   (unicode-backend-cl-unicode#30); 0.3.2: JOINING-TYPE (cl-stack#870).
 # Upstream: edicl/cl-unicode#46 posted; PR drafts in cl-workspace docs/upstream-drafts.
 # When upstream merges them: pin edicl/cl-unicode here again.
-github egao1980/cl-unicode ab4410b8ceaa7d0f14d4be73edce5fe1b68e197c
+github egao1980/cl-unicode b83ffae49a502b2239225612b71af9e8c3d0dd70
