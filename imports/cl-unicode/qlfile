@@ -1,6 +1,8 @@
-# egao1980/cl-unicode 3a30a04 (master) = edicl/cl-unicode master 07e7ff5
+# egao1980/cl-unicode 78a843f (master) = edicl/cl-unicode master 07e7ff5
 # + Unicode 18.0.0 data, emoji properties (Extended_Pictographic), build without
-#   flexi-streams (cl-stack#864). Version 0.2.0.
-# Upstream: edicl/cl-unicode draft not posted yet (cl-workspace docs/upstream-drafts).
-# When upstream merges it: pin edicl/cl-unicode here again.
-github egao1980/cl-unicode 3a30a040cdb2c2f1ff0739a8a07eccdfd5113e33
+#   flexi-streams (cl-stack#864); 0.3.0: NR2 names from DerivedName.txt,
+#   equal name tables, QUICK-CHECK, two-stage packed property tables
+#   (unicode-backend-cl-unicode#22-#25).
+# Upstream: edicl/cl-unicode drafts not posted yet (cl-workspace docs/upstream-drafts).
+# When upstream merges them: pin edicl/cl-unicode here again.
+github egao1980/cl-unicode 78a843f2bab248b5b3a6ae048dc964e836e6aeec
