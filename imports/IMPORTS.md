@@ -81,7 +81,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | cl-qprint | github eugeneia/cl-qprint | cl-mime |
 | cl-unicode | github egao1980/cl-unicode `3a30a04` (fork of edicl `07e7ff5`; asd **0.2.0**: Unicode 18.0.0 data, emoji properties incl. Extended_Pictographic, build without flexi-streams, cl-stack#864) → OCI **0.2.0** | cl-idna, unicode-backend-cl-unicode |
 | cl-utilities | git gitlab.common-lisp.net/cl-utilities | cl-idna, quri |
-| flexi-streams | github edicl/flexi-streams | cl-qprint |
+| flexi-streams | github egao1980/flexi-streams `d3e2985` (fork of edicl `4951d57`; asd **1.0.20.1**: decoders accept U+xD800..U+xDFFF above the BMP, cl-stack-systems#146) → OCI `1.0.20.1` | cl-qprint |
 | global-vars | github lmj/global-vars `c749f32` → OCI `1.0.0` | bordeaux-threads |
 | jose | github fukamachi/jose `345d8cf67ea7` → **OCI `0.1.0` published** | [`cl-stack-jwt`](https://github.com/egao1980/cl-stack-jwt) **0.1.0**; runtime QL-fallback for ironclad/cl-json/assoc-utils/trivial-utf-8 until those are imported |
 | salza2 | github xach/salza2 | http-protocol |
