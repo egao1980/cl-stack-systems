@@ -1,1 +1,5 @@
-github edicl/flexi-streams v1.0.20
+# egao1980/flexi-streams d3e2985 (branch cl-stack) = edicl/flexi-streams master 4951d57 (v1.0.20)
+# + decoders accept U+xD800..U+xDFFF above the BMP, e.g. U+2D800 (cl-stack-systems#146). Version 1.0.20.1.
+# Upstream: not reported yet (draft in cl-workspace docs/upstream-drafts; branch fix-supplementary-code-points).
+# When upstream merges it: pin edicl/flexi-streams here again, archive the fork.
+github egao1980/flexi-streams d3e2985bf4087713deab710420775cc6c2c2c574
