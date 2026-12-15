@@ -79,7 +79,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | cl-plus-ssl | github cl-plus-ssl/cl-plus-ssl (`system` → `cl+ssl`; OCI name `cl-plus-ssl`) | cl-stack-ssl |
 | cl-ppcre | github edicl/cl-ppcre | cl-mime |
 | cl-qprint | github eugeneia/cl-qprint | cl-mime |
-| cl-unicode | github egao1980/cl-unicode `3a30a04` (fork of edicl `07e7ff5`; asd **0.2.0**: Unicode 18.0.0 data, emoji properties incl. Extended_Pictographic, build without flexi-streams, cl-stack#864) → OCI **0.2.0** | cl-idna, unicode-backend-cl-unicode |
+| cl-unicode | github egao1980/cl-unicode `78a843f` (fork of edicl `07e7ff5`; asd **0.3.0**: Unicode 18.0.0 data, emoji properties incl. Extended_Pictographic, build without flexi-streams, cl-stack#864; NR2 names, equal name tables, QUICK-CHECK, packed property tables, unicode-backend-cl-unicode#22-#25) → OCI **0.3.0** | cl-idna, unicode-backend-cl-unicode |
 | cl-utilities | git gitlab.common-lisp.net/cl-utilities | cl-idna, quri |
 | flexi-streams | github egao1980/flexi-streams `d3e2985` (fork of edicl `4951d57`; asd **1.0.20.1**: decoders accept U+xD800..U+xDFFF above the BMP, cl-stack-systems#146) → OCI `1.0.20.1` | cl-qprint |
 | global-vars | github lmj/global-vars `c749f32` → OCI `1.0.0` | bordeaux-threads |
