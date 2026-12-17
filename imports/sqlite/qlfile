@@ -1,1 +1,7 @@
-github TeMPOraL/cl-sqlite 0.2.1
+# egao1980/cl-sqlite de01ace (branch cl-stack) = TeMPOraL/cl-sqlite master be2fcc1 (0.2.1)
+# + prepare-statement finalizes the statement of SQL with more than one
+#   statement before it signals, so disconnect no longer fails with BUSY (#154).
+#   Version 0.2.1.1.
+# Upstream: not posted yet (draft in cl-workspace docs/upstream-drafts).
+# When upstream merges it: pin TeMPOraL/cl-sqlite here again, archive the fork.
+github egao1980/cl-sqlite de01ace5dd457a22264dbb1b924e84b53dff15b9
