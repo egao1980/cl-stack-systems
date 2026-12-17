@@ -121,7 +121,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | smart-buffer | github fukamachi/smart-buffer `619759d` → OCI `0.1` | fast-http |
 | static-vectors | github sionescu/static-vectors `v1.9.3` → OCI `1.9.3` | fast-io (`#+fast-io-sv`, SBCL) |
 | dbi / cl-dbi / dbd-sqlite3 / dbd-postgres | github fukamachi/cl-dbi `2f4f8b4` → OCI `0.11.1` (dbd-* revision-tagged) | [`sql-protocol`](https://github.com/egao1980/sql-protocol) connectivity |
-| sqlite | github TeMPOraL/cl-sqlite `0.2.1` → OCI `0.2.1` | dbd-sqlite3 |
+| sqlite | github egao1980/cl-sqlite `de01ace` (fork of TeMPOraL/cl-sqlite `be2fcc1`; asd **0.2.1.1**: multi-statement prepare finalizes its statement, #154) → OCI `0.2.1.1` | dbd-sqlite3 |
 | iterate | git gitlab.common-lisp.net/iterate/iterate `d27d7ff` → OCI `1.6.0` | sqlite, trivia.balland2006 |
 | cl-postgres | github marijnh/Postmodern `v1.33.12` → **OCI `1.33.12` published** | dbd-postgres |
 | uax-15 | github sabracrolleton/uax-15 `v0.1.3` → OCI `0.1.3` | cl-postgres |
