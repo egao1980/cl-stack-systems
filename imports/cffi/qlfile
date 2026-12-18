@@ -1,2 +1,7 @@
-# cffi/cffi master 0eaff07 (v0.24.1-98): has cffi/cffi#444 and #446.
-github cffi/cffi 0eaff077acd0f429c1c285d9e025204dafaaf60d
+# egao1980/cffi 02582e0 (branch stack/master-miser-2026-12-18, tag v0.24.1.99.1)
+# = cffi/cffi master c7433c0 (v0.24.1-99) + the Miser port of cffi/cffi#447
+#   (01722e0, unchanged; the same as Miser's tests/bench/deps/cffi/miser.patch).
+# Version 0.24.1.99.1. When cffi/cffi#447 merges: pin cffi/cffi at that commit
+# here (both imports), publish, bump cl-stack pins, archive egao1980/cffi.
+# Tracking: cl-stack-systems#159.
+github egao1980/cffi 02582e03a756a939a19ada4c4327cd5074c0ea58
