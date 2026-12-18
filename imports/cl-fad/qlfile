@@ -1,1 +1,4 @@
-github edicl/cl-fad 3f4d32d3aa1093966046d001411a852eb8f4b535
+# egao1980/cl-fad (branch cl-stack) = edicl/cl-fad 3f4d32d + Miser branches
+# (getenv, list-directory, file-exists-p, delete-directory-and-files).
+# Version 0.7.6.1. Not on coalton-lang/miser#29. Tracking: cl-stack-systems#168.
+github egao1980/cl-fad 6920a470148eb82b361f07fe26d57ca746b2337c
