@@ -1,1 +1,6 @@
-github trivial-gray-streams/trivial-gray-streams e9adf98141189123b9f26975221cbaa16f3f4f58
+# egao1980/trivial-gray-streams 2ba24d0 (branch cl-stack) = upstream master
+# 257d73e + the Miser port of trivial-gray-streams/trivial-gray-streams#21
+# (8dd66ad, unchanged; the same as Miser's tests/bench/deps patch).
+# Version 2.1.0.1. When #21 merges: pin upstream here again, archive the fork.
+# Tracking: cl-stack-systems#159.
+github egao1980/trivial-gray-streams 2ba24d00f336a431f967a1fa3e52eb6cc4236062
