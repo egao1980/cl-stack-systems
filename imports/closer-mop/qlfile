@@ -1,1 +1,6 @@
-git https://codeberg.org/pcostanza/closer-mop.git f17d7fbfc0481bbdd7ee0ac4929df2c8c97cb71f
+# egao1980/closer-mop d14b4a8 (branch cl-stack) = codeberg pcostanza/closer-mop
+# 497c94b + Miser's own closer-mop port (coalton-lang/miser
+# tests/bench/deps/closer-mop/miser.patch, MIT, unchanged). Nothing upstream yet.
+# Version 1.0.0.1. When upstream has Miser support: pin it here again,
+# archive the fork. Tracking: cl-stack-systems#159.
+github egao1980/closer-mop d14b4a8fde9ae775a3c8f1d86e01cee1de989833
