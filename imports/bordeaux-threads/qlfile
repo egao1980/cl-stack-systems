@@ -1,1 +1,6 @@
-github sionescu/bordeaux-threads v0.9.4
+# egao1980/bordeaux-threads ad51b7d (branch cl-stack) = sionescu/bordeaux-threads
+# master a44d59e (v0.9.4-7) + the Miser port of sionescu/bordeaux-threads#141
+# (4db7425, unchanged; the same as Miser's tests/bench/deps patch).
+# Version 0.9.4.1. When #141 merges: pin sionescu/bordeaux-threads here again,
+# archive the fork. Tracking: cl-stack-systems#159.
+github egao1980/bordeaux-threads ad51b7d4eda43ad3f7a73bfb92d2a1093b788c2c
