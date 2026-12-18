@@ -1,1 +1,7 @@
-git https://codeberg.org/shinmera/float-features.git 136a908ce060e04efb385473e884174217cf9baf
+# egao1980/float-features (branch cl-stack) = codeberg shinmera/float-features
+# ee18952 + Miser's float-features port (coalton-lang/miser
+# tests/bench/deps/float-features/miser.patch, unchanged; tracked in
+# coalton-lang/miser#29, upstream PR shinmera/float-features#43, WIP).
+# Version 1.1.0.1. When upstream merges it: pin codeberg again, archive the
+# fork. Tracking: cl-stack-systems#169.
+github egao1980/float-features b17251daf06779eb6d6e80bece847cc8f92260b1
