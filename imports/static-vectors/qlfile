@@ -1,1 +1,6 @@
-github sionescu/static-vectors v1.9.3
+# egao1980/static-vectors e147657 (branch cl-stack) = sionescu/static-vectors
+# v1.9.3 + sionescu/static-vectors#44 (34506d5 free on failed init, d427b33
+# Miser port; unchanged, the same as Miser's tests/bench/deps patch).
+# Version 1.9.3.1. When #44 merges: pin sionescu/static-vectors here again,
+# archive the fork. Tracking: cl-stack-systems#159.
+github egao1980/static-vectors e1476577994e3da4d5502369db227ad41f566d7e
