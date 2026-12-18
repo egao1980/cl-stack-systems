@@ -1,3 +1,3 @@
-# v0.21 (2016) names its test system trivial-garbage-tests: ASDF warns on
-# every load (#77). Master renamed it trivial-garbage/tests (2019); pin it.
-github trivial-garbage/trivial-garbage f0663f7b0c900ed78ac19f6db306e7c6cac999fd
+# trivial-garbage master 888b2d6: f0663f7 (0.21.1) + Miser support
+# (trivial-garbage#30). Version 0.21.2.
+github trivial-garbage/trivial-garbage 888b2d64a1c615b3e8dcaee0de244374641a0357
