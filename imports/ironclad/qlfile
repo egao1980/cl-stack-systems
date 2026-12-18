@@ -1,1 +1,4 @@
-github sharplispers/ironclad v0.61
+# sharplispers/ironclad master 27a0ed6 = v0.61 + 6 upstream commits, incl. Miser
+# support (#93: OS random seed on Windows via miser-sys, gray streams) and the
+# GCM tag-length check (#92). No release since v0.61. Version 0.61.0.1.
+github sharplispers/ironclad 27a0ed6f8ede6383c4526ffcd8b0f2b86daf9dc3
