@@ -1,4 +1,6 @@
-# egao1980/with-user-abort ed52e2b (branch abcl) = compufox/with-user-abort
+# egao1980/with-user-abort (branch cl-stack) = compufox/with-user-abort
 # a3db02e + ABCL support (USER-ABORT needs a superclass there; cl-stack-micro
-# on ABCL loads clingon). Version 0.1.1. Upstream has no ABCL clause.
-github egao1980/with-user-abort ed52e2b819f35715515f3878a56a620cffa3b723
+# on ABCL loads clingon) + Miser's port, unchanged in effect (coalton-lang/miser
+# tests/bench/deps/with-user-abort/miser.patch, tracked in coalton-lang/miser#29;
+# upstream PR compufox/with-user-abort#6). Version 0.1.2.
+github egao1980/with-user-abort 6eee72b46005e404c00b9ba81806da2d23af2245
