@@ -1,1 +1,4 @@
-github marijnh/Postmodern v1.33.12
+# egao1980/Postmodern (branch cl-stack) = marijnh/Postmodern v1.33.12 + cl-postgres.asd
+# requires usocket on every implementation but SBCL (public.lisp uses it
+# there; Miser failed to load). Version 1.33.12.1.
+github egao1980/Postmodern b784893178172d4938302c0226a1a6781de52f34
