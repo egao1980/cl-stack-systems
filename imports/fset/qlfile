@@ -1,4 +1,4 @@
-# egao1980/fset (branch cl-stack) = slburson/fset 31f6ada (2.4.4) + a Miser branch in
-# Code/port.lisp (locks on miser-thread; no Miser support upstream at 1af9d20).
-# FSet run-test-suite passes on SBCL and Miser. Version 2.4.4.1.
-github egao1980/fset 29c5c4e97c646f1dfb06c519d79fc4f7fd26891b
+# egao1980/fset (branch cl-stack) = slburson/fset v2.5.0 + a Miser branch in
+# Code/port.lisp (locks on miser-thread; no Miser support upstream).
+# test-system "fset" passes on SBCL and Miser. Version 2.5.0.1.
+github egao1980/fset c3fc3216b094f57000f58819d4412053ac42da71
