@@ -1,1 +1,5 @@
-github edicl/hunchentoot v1.3.1
+# egao1980/hunchentoot (branch cl-stack) = edicl/hunchentoot master 6626675 (v1.3.1
+# + 14 upstream commits) + a Miser branch in SET-TIMEOUTS (usocket's
+# :receive-timeout / :send-timeout; Miser signalled OPERATION-NOT-IMPLEMENTED).
+# Suite: SBCL all passed; Miser all but the file-upload test. Version 1.3.1.1.
+github egao1980/hunchentoot faeb151dd68a4bb96fa3d4481ca25b6d9a9bc0b2
