@@ -37,6 +37,23 @@
   (check "cffi-grovel not home" home-p nil))
 (check "alexandria alone" (nth-value 0 (shared-checkout-siblings (qlfile "alexandria"))) nil)
 
+;; A fork pin is a sibling of the upstream pins (#196): the clack-handler-hunchentoot
+;; import pins egao1980/clack, clack and clack-socket pin fukamachi/clack.
+(check "same repository across owners"
+       (shared-checkout-same-repository-p "github fukamachi/clack" "github egao1980/clack")
+       t)
+(check "different repositories"
+       (shared-checkout-same-repository-p "github fukamachi/clack" "github fukamachi/lack")
+       nil)
+(multiple-value-bind (siblings home-p) (shared-checkout-siblings (qlfile "clack-handler-hunchentoot"))
+  (check "clack-handler-hunchentoot siblings" siblings '("clack" "clack-socket"))
+  (check "clack-handler-hunchentoot not home" home-p nil))
+(check "clack-handler-hunchentoot provides only itself"
+       (provides-for "clack-handler-hunchentoot"
+                     '("clack" "clack-socket" "clack-handler-hunchentoot" "clack-handler-toot"
+                       "clack-test" "t-clack-handler-hunchentoot"))
+       '("clack-handler-hunchentoot"))
+
 (check "cffi keeps the checkout but not cffi-grovel"
        (provides-for "cffi" *cffi-checkout*)
        '("cffi-examples" "cffi-libffi" "cffi-tests" "cffi-toolchain"
@@ -53,7 +70,7 @@
   (dolist (dir (uiop:subdirectories *imports*))
     (let ((name (import-directory-name dir)))
       (when (probe-file (qlfile name))
-        (push name (gethash (shared-checkout-key (qlfile name)) groups)))))
+        (push name (gethash (shared-checkout-home-name (shared-checkout-key (qlfile name))) groups)))))
   (maphash (lambda (key names)
              (when (rest names)
                ;; Pretend the checkout holds every import's system plus an orphan.
