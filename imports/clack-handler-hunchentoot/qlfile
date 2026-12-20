@@ -1,4 +1,4 @@
 # egao1980/clack (branch cl-stack) = fukamachi/clack 9435762 + the hunchentoot
 # handler binds the substitution char with (code-char #xFFFD) on Miser, which has
-# no Unicode character names. Version 0.5.0.1.
+# no Unicode character names. Version 0.5.0.2 (0.5.0.2: provides only itself, #196).
 github egao1980/clack cd6add41b3aeddd8495ba393ba101915ae992123
