@@ -48,6 +48,14 @@
         (space (position #\Space key)))
     (subseq key (1+ (or slash space)))))
 
+(defun shared-checkout-same-repository-p (key other)
+  "True when checkout keys KEY and OTHER name one repository, whoever owns it:
+   fukamachi/clack and the egao1980/clack fork share their systems'
+   names, so a fork pin is a sibling of the upstream pins (cl-stack-systems#196)."
+  (and key other
+       (string-equal (shared-checkout-home-name key)
+                     (shared-checkout-home-name other))))
+
 (defun import-directory-name (dir)
   (let ((name (first (last (pathname-directory (uiop:ensure-directory-pathname dir))))))
     (when (stringp name) name)))
@@ -67,7 +75,7 @@
           (when (and name
                      (string/= name self)
                      (probe-file other-qlfile)
-                     (equal key (shared-checkout-key other-qlfile)))
+                     (shared-checkout-same-repository-p key (shared-checkout-key other-qlfile)))
             (push (string-downcase name) siblings)))))
     (values (sort siblings #'string<)
             (and key self (string-equal self (shared-checkout-home-name key))))))
