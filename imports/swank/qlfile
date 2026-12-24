@@ -1,3 +1,6 @@
-# slime/slime 475d28a ("add Miser support", 2026-12-22): v2.32 plus later
-# master commits, with swank/miser.lisp. Version 2.32.1 until the next tag.
-github slime/slime 475d28a154aae6d9d2f7d0f04208c5c87b9186ee
+# egao1980/slime 8cb366b (branch cl-stack) = slime/slime 475d28a ("add Miser
+# support", 2026-12-22: v2.32 plus later master commits, with
+# swank/miser.lisp) + one commit: on Miser, compile from the editor at debug 2
+# (egao1980/cl-workspace#332). Version 2.32.2. When upstream takes that
+# change: pin slime/slime here again.
+github egao1980/slime 8cb366b95fb89a834f131c4b74307ca6210c2074

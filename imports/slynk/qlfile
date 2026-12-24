@@ -1,5 +1,6 @@
-# egao1980/sly 3e56c0e (branch cl-stack) = joaotavora/sly master 7035062 + a
+# egao1980/sly b81aac2 (branch cl-stack) = joaotavora/sly master 7035062 + a
 # Slynk backend for Miser (slynk/backend/miser.lisp, adapted from SLIME's
-# swank/miser.lisp). Version 1.0.43.1. When upstream takes a Miser backend:
-# pin joaotavora/sly here again. Tracking: egao1980/repl-protocol#83.
-github egao1980/sly 3e56c0e94df398f8523643d2c39ea6d3040a8d4f
+# swank/miser.lisp), which compiles from the editor at debug 2 on Miser
+# (egao1980/cl-workspace#332). Version 1.0.43.2. When upstream takes a Miser
+# backend: pin joaotavora/sly here again. Tracking: egao1980/repl-protocol#83.
+github egao1980/sly b81aac28d47404d408faf0e1aff43352b5e9c6a2
