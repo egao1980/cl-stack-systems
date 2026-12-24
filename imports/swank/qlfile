@@ -1,1 +1,3 @@
-github slime/slime 2fd4c2f08bf335872b8fff046f25b05179fb8571
+# slime/slime 475d28a ("add Miser support", 2026-12-22): v2.32 plus later
+# master commits, with swank/miser.lisp. Version 2.32.1 until the next tag.
+github slime/slime 475d28a154aae6d9d2f7d0f04208c5c87b9186ee
