@@ -1,7 +1,8 @@
-# egao1980/jzon e99249a (branch cl-stack) = Zulu-Inuoe/jzon v1.1.4 (99b19fb)
+# egao1980/jzon 06da9a8 (branch cl-stack) = Zulu-Inuoe/jzon v1.1.4 (99b19fb)
 # + surrogate pair fix (logior → +; json-protocol#37)
 # + lone surrogate escapes decode / encode as \uXXXX (json-protocol#29)
-# + ABCL: astral code points as surrogate pairs (json-protocol#43). Version 1.1.4.4.
+# + ABCL: astral code points as surrogate pairs (json-protocol#43).
+# + empty input signals json-eof-error (upstream #92 from develop + streams/octets; cl-stack-systems#216). Version 1.1.4.5.
 # Upstream: Zulu-Inuoe/jzon#97 / PR #98 (pair fix only, open).
 # When upstream merges both: pin Zulu-Inuoe/jzon here again, archive the fork.
-github egao1980/jzon e99249ace8a4209b821afad3e14761291d1503d7
+github egao1980/jzon 06da9a8e9b6cb0902305c18fbb31f81cacd5b527
