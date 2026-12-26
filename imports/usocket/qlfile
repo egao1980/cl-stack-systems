@@ -1,4 +1,4 @@
-# egao1980/usocket 4113ed3 (branch cl-stack, tag v0.9.0.5) = usocket/usocket v0.9.0
+# egao1980/usocket 7d8e492 (branch cl-stack, tag v0.9.0.6) = usocket/usocket v0.9.0
 # + SBCL: a refused connect with :timeout reads SO_ERROR and signals
 #   connection-refused-error at once (cl-stack-systems#81, #119).
 # + SBCL/win32: non-blocking connect with select() + SO_ERROR, so :timeout
@@ -10,7 +10,9 @@
 # + SBCL/win32: SOCKET-LISTEN with :REUSE-ADDRESS NIL sets SO_EXCLUSIVEADDRUSE;
 #   sockets are not inherited by child processes
 #   (egao1980/http-server-protocol#105, #121). Version 0.9.0.5.
-# Upstream: usocket/usocket#148 (PR #154 open); win32 patches (connect, listen) not posted;
+# + SBCL/win32: SOCKET-SHUTDOWN ends a blocked read
+#   (egao1980/http-server-protocol#120). Version 0.9.0.6.
+# Upstream: usocket/usocket#148 (PR #154 open); win32 patches (connect, listen, shutdown) not posted;
 # #155 open; export not offered yet. When upstream merges all of them: pin
 # usocket/usocket here again, archive the fork.
-github egao1980/usocket 4113ed3ec36795e7f7f17a92b97e0e4f531b063f
+github egao1980/usocket 7d8e492fa085d73fe786ed11d29a9daf31f1b46d
