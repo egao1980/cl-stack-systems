@@ -1,7 +1,8 @@
-# egao1980/cl-sqlite de01ace (branch cl-stack) = TeMPOraL/cl-sqlite master be2fcc1 (0.2.1)
+# egao1980/cl-sqlite 95032ba (branch cl-stack) = TeMPOraL/cl-sqlite master be2fcc1 (0.2.1)
 # + prepare-statement finalizes the statement of SQL with more than one
 #   statement before it signals, so disconnect no longer fails with BUSY (#154).
-#   Version 0.2.1.1.
+# + statement cache eviction accepts large internal times on ABCL (#229).
+#   Version 0.2.1.2.
 # Upstream: issue TeMPOraL/cl-sqlite#25, PR TeMPOraL/cl-sqlite#26 (2026-12-17).
-# When upstream merges it: pin TeMPOraL/cl-sqlite here again and drop the fork.
-github egao1980/cl-sqlite de01ace5dd457a22264dbb1b924e84b53dff15b9
+# Return to upstream once it includes both fixes.
+github egao1980/cl-sqlite 95032ba07b06ad92ca133a64cdb21e4fc3486d8d
