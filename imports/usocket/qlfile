@@ -1,4 +1,4 @@
-# egao1980/usocket e8c7e57 (branch cl-stack, tag v0.9.0.4) = usocket/usocket v0.9.0
+# egao1980/usocket 4113ed3 (branch cl-stack, tag v0.9.0.5) = usocket/usocket v0.9.0
 # + SBCL: a refused connect with :timeout reads SO_ERROR and signals
 #   connection-refused-error at once (cl-stack-systems#81, #119).
 # + SBCL/win32: non-blocking connect with select() + SO_ERROR, so :timeout
@@ -7,7 +7,10 @@
 #   Miser's tests/bench/deps patch), cl-stack-systems#159. Version 0.9.0.3.
 # + Exports make-stream-socket, make-stream-server-socket, make-datagram-socket
 #   (egao1980/io-protocol#50). Version 0.9.0.4.
-# Upstream: usocket/usocket#148 (PR #154 open); win32 patch drafted, not posted;
+# + SBCL/win32: SOCKET-LISTEN with :REUSE-ADDRESS NIL sets SO_EXCLUSIVEADDRUSE;
+#   sockets are not inherited by child processes
+#   (egao1980/http-server-protocol#105, #121). Version 0.9.0.5.
+# Upstream: usocket/usocket#148 (PR #154 open); win32 patches (connect, listen) not posted;
 # #155 open; export not offered yet. When upstream merges all of them: pin
 # usocket/usocket here again, archive the fork.
-github egao1980/usocket e8c7e57125dafd8f0039f1a98f54530c78e3e422
+github egao1980/usocket 4113ed3ec36795e7f7f17a92b97e0e4f531b063f
