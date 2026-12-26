@@ -58,9 +58,6 @@
 (defun env (name &optional default)
   (or (uiop:getenv name) default))
 
-;;; Packager 0.16.0 workarounds:
-;;; - discover-provided-systems uses *read-eval* nil → #. in .asd yields no systems
-;;; - resolve-system-name errors even when PKG_SYSTEM is explicit
 ;;; OCI depends-on is install metadata for every consumer OS. Do NOT filter
 ;;; (:feature …) against the *publish host* *features* — Linux CI would drop
 ;;; (:feature :windows "winhttp") from dexador (and keep Linux-only cl+ssl).
@@ -69,75 +66,6 @@
 
 (setf (fdefinition 'cl-repository-packager/asdf-plugin:normalize-dep)
       #'normalize-dep*)
-
-(defun asd-prelude-form-p (form)
-  "Forms that must be EVALed before later #. reader macros in the same .asd
-   (e.g. Postmodern cl-postgres.asd: defparameter *string-file* then #.*string-file*)."
-  (and (consp form)
-       (symbolp (first form))
-       (member (symbol-name (first form))
-               '("DEFPACKAGE" "IN-PACKAGE" "DEFPARAMETER" "DEFVAR" "DEFCONSTANT"
-                 "DEFUN" "DEFMACRO" "EVAL-WHEN" "SETF" "SETQ" "PSETF" "PSETQ"
-                 "PROGN" "LET" "LET*" "LOCALLY")
-               :test #'string-equal)))
-
-(defun discover-provided-systems* (source-dir)
-  "Like packager discover, but allow #. in .asd (split-sequence, clingon, …).
-   Bind *LOAD-PATHNAME* / *LOAD-TRUENAME* so #.(uiop:read-file-string
-   (uiop:subpathname *load-pathname* …)) works when READ-ing the .asd.
-   Also EVAL prelude forms so Postmodern-style `#.*string-file*` works."
-  (let ((names nil)
-        (*read-eval* t)
-        (*package* (find-package :cl-user)))
-    (dolist (asd-path (directory (merge-pathnames "*.asd"
-                                                  (uiop:ensure-directory-pathname source-dir))))
-      (handler-case
-          (with-open-file (s asd-path :direction :input :if-does-not-exist nil)
-            (when s
-              (let* ((truename (ignore-errors (truename asd-path)))
-                     (*load-pathname* asd-path)
-                     (*load-truename* (or truename asd-path)))
-                (loop for form = (read s nil :eof)
-                      until (eq form :eof)
-                      do (cond
-                           ((and (listp form)
-                                 (symbolp (first form))
-                                 (string-equal "DEFSYSTEM" (symbol-name (first form)))
-                                 (second form))
-                            (let ((name (etypecase (second form)
-                                          (string (second form))
-                                          (symbol (string-downcase (symbol-name (second form)))))))
-                              (pushnew name names :test #'string=)))
-                           ((asd-prelude-form-p form)
-                            (eval form)))))))
-        (error (e)
-          ;; the rest of this .asd is not read: its later systems are not
-          ;; provided. Say so (cffi-libffi went missing silently).
-          (format *error-output* "~&WARNING: provides: stopped reading ~a: ~a~%"
-                  (file-namestring asd-path) e))))
-    (nreverse names)))
-
-(setf (fdefinition 'cl-repository-packager/asdf-plugin:discover-provided-systems)
-      #'discover-provided-systems*)
-
-(defun resolve-system-name* (source-dir explicit-system-name)
-  (let ((systems (discover-provided-systems* source-dir)))
-    (cond
-      (explicit-system-name
-       (unless (or (null systems)
-                   (member explicit-system-name systems :test #'string=))
-         (error "Requested system ~a not found. Available systems: ~{~a~^, ~}"
-                explicit-system-name systems))
-       explicit-system-name)
-      ((null systems)
-       (error "No .asd systems found in source directory: ~a" source-dir))
-      ((= (length systems) 1)
-       (first systems))
-      (t
-       (error "Multiple systems found (~{~a~^, ~}). Please pass --system." systems)))))
-
-(setf (fdefinition 'cl-repository-packager/source-adapter::resolve-system-name)
-      #'resolve-system-name*)
 
 (defun oci-annotation-string (value)
   "OCI annotation values MUST be strings (GHCR → MANIFEST_INVALID otherwise).
@@ -193,7 +121,7 @@
          (deps (when system
                  (remove nil (mapcar #'normalize-dep*
                                      (asdf:system-depends-on system)))))
-         (provides (or (discover-provided-systems* source-dir)
+         (provides (or (cl-repository-packager/asdf-plugin:discover-provided-systems source-dir)
                        (list system-name))))
     (make-instance 'cl-repository-packager/build-matrix:package-spec
       :name system-name
@@ -609,7 +537,7 @@ Consumers may QL-fallback until those imports land.~%"
   "Replace umbrella → secondary depends-on with flattened external deps."
   (let* ((provides (shared-checkout-provides
                     (or (cl-repository-packager/build-matrix:package-spec-provides spec)
-                        (discover-provided-systems* source-dir)
+                        (cl-repository-packager/asdf-plugin:discover-provided-systems source-dir)
                         (list resolved))))
          (external (flatten-external-depends-on resolved provides)))
     (when (or external
@@ -629,7 +557,7 @@ Consumers may QL-fallback until those imports land.~%"
   (when (member (or *oci-package-name* system-name) '("dref" "mgl-pax")
                 :test #'string=)
     (ensure-real-autoload))
-  (let ((resolved (cl-repository-packager/source-adapter::resolve-system-name
+  (let ((resolved (cl-repository-packager/source-adapter:resolve-system-name
                    source-dir system-name)))
     ;; Clone first so a previously extracted mgl-pax-bootstrap tarball cannot
     ;; win find-system for mgl-pax. Keep OCI trees so autoload stays visible.
