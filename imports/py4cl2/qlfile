@@ -1,1 +1,8 @@
-github digikar99/py4cl2 bc495041b490163537df7c8112dbad20cfc40fbe
+# egao1980/py4cl2 5b27db6 (branch cl-stack, tag v2.10.0.1) = digikar99/py4cl2 bc49504 (2.10.0)
+# + starts Python with bash 3.2, the only bash macOS ships
+#   (egao1980/python-backend-py4cl2#5).
+# + python-process-startup-error keeps the error text, so it prints after it
+#   was handled.
+# Not offered upstream yet. When upstream has both: pin digikar99/py4cl2 here
+# again, archive the fork.
+github egao1980/py4cl2 5b27db6c72c53e2c49b5319c8745d9b2dc2b46a8

@@ -62,6 +62,7 @@ gh workflow run publish.yml -R egao1980/cl-stack-systems -f import=<name>
 | md5 | github pmai/md5 `906593f` → OCI `2.0.4` | hunchentoot |
 | rfc2388 | github jdz/rfc2388 `591bcf7` → OCI `1.5` | hunchentoot multipart |
 | trivial-backtrace | github gwkkwg/trivial-backtrace `7f90b4a` → OCI `1.1.0` | hunchentoot |
+| py4cl2 | github egao1980/py4cl2 `5b27db6` (fork of digikar99/py4cl2 2.10.0) → OCI **2.10.0.1** (starts Python with macOS's bash 3.2; the startup error keeps its text) | python-backend-py4cl2 |
 | usocket | github egao1980/usocket `67db48c` (fork of usocket/usocket `v0.9.0`; asd **0.9.0.2**: SBCL refused connect with :timeout → connection-refused-error, #81 #119, upstream usocket/usocket#148; SBCL/win32 non-blocking connect, :timeout holds, #141) → OCI `0.9.0.2` (no `iolib` / `sb-bsd-sockets` in OCI depends-on) | hunchentoot, clack |
 | woo | github egao1980/woo `3b638ea` (fork of fukamachi `51b8cb2`; asd **0.12.3** with nonblocking I/O, duplicate Content-Length, TLS close_notify and HTTP/1.0 streaming fixes) | http-server Unix backend |
 | closer-mop | git codeberg.org/pcostanza/closer-mop `f17d7fb` → OCI `1.0.0` | jzon / com.inuoe.jzon (GitHub upstream gone) |
