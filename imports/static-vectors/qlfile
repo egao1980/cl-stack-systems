@@ -1,6 +1,7 @@
-# egao1980/static-vectors e147657 (branch cl-stack) = sionescu/static-vectors
+# egao1980/static-vectors f91e58a (branch cl-stack) = sionescu/static-vectors
 # v1.9.3 + sionescu/static-vectors#44 (34506d5 free on failed init, d427b33
-# Miser port; unchanged, the same as Miser's tests/bench/deps patch).
-# Version 1.9.3.1. When #44 merges: pin sionescu/static-vectors here again,
-# archive the fork. Tracking: cl-stack-systems#159.
-github egao1980/static-vectors e1476577994e3da4d5502369db227ad41f566d7e
+# Miser port; unchanged, the same as Miser's tests/bench/deps patch)
+# + our ABCL fix (pointer lost at a GC, buffer-protocol#20; not upstream yet).
+# Version 1.9.3.2. When both are in upstream: pin sionescu/static-vectors here
+# again, archive the fork. Tracking: cl-stack-systems#159.
+github egao1980/static-vectors f91e58a422c77497fe903039fdee5636691735c0
