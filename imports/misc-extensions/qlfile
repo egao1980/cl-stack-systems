@@ -1,1 +1,5 @@
-github slburson/misc-extensions c35c739e0180b828d73c10247cce6edf313e8086
+# egao1980/misc-extensions (branch cl-stack) = slburson/misc-extensions v4.3.2 +
+# gmap uses FUNCALL for lambda expressions on ABCL: without it fset does not
+# build on ABCL 1.9.3 (cl-stack-systems#236). Fixed on ABCL master (aa16611):
+# go back to slburson/misc-extensions once an ABCL release has it. Version 4.3.2.1.
+github egao1980/misc-extensions d8acf7cf8c46d141301e5ac0eddd72202c246f54
